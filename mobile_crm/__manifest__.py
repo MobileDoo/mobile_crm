@@ -5,6 +5,8 @@
     'category': 'Sales/CRM',
     'author': 'MobileDoo',
     'license': 'LGPL-3',
+    'website': 'https://mobiledoo.pages.dev/',
+    'images': ['static/description/banner.png'],
     'depends': ['mobile_connector', 'crm'],
     'data': [],
     'installable': True,
