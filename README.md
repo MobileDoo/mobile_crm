@@ -49,11 +49,24 @@ The addon is the `mobile_crm/` folder at the root of the repository, so the repo
 
 To upgrade after pulling a newer version: `odoo -d <database> -u mobile_crm --stop-after-init`.
 
+### Full installation guide
+
+Step by step, from the modules to the phones: server configuration, rights, home screens per role, push notifications and an acceptance checklist. [Installation guide](https://mobiledoo.pages.dev/install/) ([PDF](https://mobiledoo.pages.dev/install/MobileDoo-00-Installation-Guide.pdf)), also in Vietnamese: [Hướng dẫn cài đặt](https://mobiledoo.pages.dev/install/vi/).
+
+## Get the app
+
+![QR code of MobileDoo on the App Store](mobile_crm/static/description/app-store-qr.png)
+
+- **iPhone**: [MobileDoo on the App Store](https://apps.apple.com/app/id6825443302) (or scan the code with the iPhone camera).
+- **Android**: coming soon on Google Play (in testing).
+
+Open the app, scan the QR code of *Settings › Mobile* in Odoo (or type the server address) and sign in with your Odoo account.
+
 ## How it works
 
 | Endpoint | Request | Response |
 |---|---|---|
-| `/records/crm/list` | `{"scope": "mine" | "followup" | "team", "stage_id"?: id | "won", "query"?, "offset"?, "limit"?}` | Cards with `expected_revenue`, `company_currency`, `probability`, `stage_id`, `priority`, `activity_state`, next activity summary |
+| `/records/crm/list` | `{"scope": "mine" \| "followup" \| "team", "stage_id"?: id \| "won", "query"?, "offset"?, "limit"?}` | Cards with `expected_revenue`, `company_currency`, `probability`, `stage_id`, `priority`, `activity_state`, next activity summary |
 | `/crm/stages` | `{"scope"}` | `{"stages": [{id, name, count, is_won}], "open", "won"}` for the chips |
 | `/form/note` (core) | `{"model", "id", "body"?, "activity"?: {type, date, summary?}, "client_id"?}` | `{message_id, activity_id}` |
 
